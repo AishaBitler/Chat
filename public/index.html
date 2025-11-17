@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Chat</title>
+  <link rel="stylesheet" href="style.css" />
+  <!-- socket.io client via CDN -->
+  <script src="/socket.io/socket.io.js"></script>
+</head>
+<body>
+  <div id="app">
+    <aside id="sidebar">
+      <h2>Chat em Tempo Real</h2>
+      <div id="user-area">
+        <label for="username">Seu nome:</label>
+        <input id="username" placeholder="Digite seu nome" />
+        <button id="btn-join">Entrar</button>
+        <div id="join-error" class="error"></div>
+      </div>
+
+      <div id="rooms-container" class="hidden">
+        <h3>Sala</h3>
+        <select id="room-select">
+          <option value="global">Geral</option>
+          <option value="engineering">Projetos</option>
+          <option value="marketing">Marketing</option>
+        </select>
+        <button id="change-room">Trocar sala</button>
+      </div>
+
+      <h3>Usuários</h3>
+      <ul id="users"></ul>
+      <div id="private-indicator" class="hidden">Enviando para: <span id="private-target"></span> (<button id="clear-private">Limpar</button>)</div>
+      <p class="hint">Clique em um usuário para enviar mensagem privada.</p>
+    </aside>
+
+    <main id="chat">
+      <div id="messages"></div>
+      <form id="message-form" class="hidden">
+        <input id="message-input" placeholder="Escreva uma mensagem..." autocomplete="off" />
+        <button>Enviar</button>
+      </form>
+      <div id="error-box" class="error"></div>
+    </main>
+  </div>
+
+  <script src="/cliente.js"></script>  <!-- Corrigido: era "/client.js" -->
+</body>
+</html>
